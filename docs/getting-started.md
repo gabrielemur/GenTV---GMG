@@ -1,7 +1,5 @@
 # Build and install GenTV
 
-English · [简体中文](getting-started.zh-CN.md)
-
 This guide is the entry point for people and AI assistants working from this repository. GenTV consists of Android applications; it is not a desktop Python/Node application or an AI assistant plugin. There is no standalone GenTV CLI package. Command-line installation uses Android SDK Platform Tools (`adb`); the phone app also provides TV installation after an authorised ADB connection.
 
 ## Choose a route
@@ -171,7 +169,7 @@ adb -s TV_SERIAL shell cmd package resolve-activity --brief -a android.intent.ac
 
 The resolved component must be `com.gentv.tv/.MainActivity` (a fully qualified Activity name is equivalent). Ask the user to press the physical Home button and confirm GenTV opens; check the foreground Activity with `adb -s TV_SERIAL shell dumpsys activity activities`. Reboot the TV, wait for it to reconnect, and repeat Home resolution and the physical Home check. A `Success` message alone does not prove handover.
 
-If the command is unsupported or refused, use the TV's system default Home chooser if available and verify the same way. If handover fails, restore the recorded original component using `adb -s TV_SERIAL shell cmd package set-home-activity ORIGINAL_HOME_COMPONENT` or the system chooser, then verify Home again. Replace `ORIGINAL_HOME_COMPONENT` with the saved value. Report firmware restrictions and distinguish successful APK installation from failed Home handover; do not disable packages outside the staged installation flow; use the guarded [local maintenance flow](tv-care.md) for supported exceptions. Optional accessibility helpers need their own setup and acceptance. Turn ADB debugging off after verification.
+If the command is unsupported or refused, use the TV's system default Home chooser if available and verify the same way. If handover fails, restore the recorded original component using `adb -s TV_SERIAL shell cmd package set-home-activity ORIGINAL_HOME_COMPONENT` or the system chooser, then verify Home again. Replace `ORIGINAL_HOME_COMPONENT` with the saved value. Report firmware restrictions and distinguish successful APK installation from failed Home handover; do not disable packages outside the staged installation flow; do not disable the stock launcher by hand; use the guarded [local maintenance flow](tv-care.md) for supported exceptions. Optional accessibility helpers need their own setup and acceptance. Turn ADB debugging off after verification.
 
 ## Errors and recovery
 
