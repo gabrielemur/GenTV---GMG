@@ -14,4 +14,4 @@ This plan is not a device certification or a record of an online release. See [i
 
 ## Open home content iteration
 
-The proposed first-row focus-driven app content extension is tracked in [the product and implementation plan](home-content-plan.zh-CN.md). It defines scope, authorization, navigation, protocol boundaries, milestones and acceptance checks. This is planned work, not a released feature.
+The proposed first-row focus-driven app content extension is tracked by the GHCP 1 wire reference in [docs/reference/home-content.md](reference/home-content.md). It defines scope, authorization, navigation, protocol boundaries, milestones and acceptance checks. This is planned work, not a released feature.
