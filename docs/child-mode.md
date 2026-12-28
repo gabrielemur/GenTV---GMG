@@ -1,37 +1,28 @@
-# 防沉迷系统 / Child viewing controls
+# Child viewing controls
 
-电视版 3.7.12 / code34 提供防沉迷系统。中文入口位于 **控制中心 → 防沉迷系统**；英文入口为 **Control center → Child mode**。
+TV version 3.7.12 / code 34 adds child viewing controls under **Control center → Child mode**.
 
-## 开启和使用
+## Setup and usage
 
-1. 首次进入创建并确认 4–8 位数字家长密码，以后每次进入需验证。离开设置页后重新锁定。
-2. 选择要管理的视频应用，可多选；选择计算、英语或混合题型和 1–6 级难度，先预览样题。
-3. 观看间隔提供 5、10、15、20 分钟，默认 **10 分钟**。正式包不提供 30 秒测试入口。旧版选中 30 秒测试的配置在升级后恢复为 10 分钟，并清零该段观看累计；正常分钟配置保留。
-4. 开启计时无障碍服务，并打开防沉迷模式。页面必须显示服务已连接、保护生效，自动计时才可用。模式开关与服务权限是两个状态。
-5. 屏幕亮起且受管应用在前台时累计时长；受管应用之间切换继续累计，离开受管应用或待机暂停。播放器内的暂停可能继续计时。
-6. 到点自动弹题，答对后解除本轮限制。连续答错会进入休息，家长可验证密码处理。是否恢复原播放进度由播放器自身行为决定。
+1. On first entry, create and confirm a 4–8 digit parent PIN. Every subsequent visit requires verification, and leaving the settings screen re-locks it.
+2. Select one or more managed video apps, choose the question type (math, English, or mixed) and difficulty level (1–6), and preview sample questions.
+3. Choose a viewing interval of 5, 10, 15, or 20 minutes (default: **10 minutes**). Release builds do not include the 30-second test option; legacy configs with 30 seconds reset to 10 minutes on upgrade.
+4. Enable the timer accessibility service and turn Child mode on. The screen must show that the service is connected and protection is active for automatic timing to run.
+5. Foreground time accumulates while the screen is on and a managed app is in the foreground. Switching between managed apps continues the timer; leaving them or entering standby pauses it. Pausing playback inside a player may still count toward the timer.
+6. When time expires, a quiz prompt appears automatically. Answering correctly lifts the current restriction. Repeated wrong answers trigger a cooldown period; parents can unlock with the PIN. Whether playback resumes automatically depends on the player.
 
-忘记密码没有内置通用密码。请保管家长密码；不要把本功能作为不可绕过的系统级管控。
+There is no built-in master PIN. Keep the parent PIN safe, and do not rely on this feature as tamper-proof system parental control.
 
-## 无障碍服务与本机 ADB
+## Accessibility service and local ADB
 
-“开启计时服务”按钮可以在支持传统网络 ADB 的设备上连接本机回环地址辅助授权。用户需先开启调试、接受系统授权；未报告端口时填写设备实际显示的端口。App 不扫描端口、不启动 adbd、不自动获取 root，也不授予自身通用安全设置写入权限。既有其他无障碍服务会保留。
+On devices supporting legacy network ADB, the activation button can connect to the local loopback address to assist in enabling the accessibility service. Enable debugging first, accept Android's authorization prompt, and enter the port if it is not reported automatically. The app does not scan ports, start `adbd`, obtain root, or grant itself general `WRITE_SECURE_SETTINGS` permission. Existing accessibility services are preserved.
 
-仅无线配对/TLS 调试、没有本机监听或厂商禁止相关写入的设备可能无法使用此路径，应使用固件提供的无障碍设置。按钮仅在服务实际绑定后显示已开启。完成授权后可关闭 ADB 调试；后台清理、强行停止、升级和固件策略可能影响服务，重启后应核对状态。
+Pairing-only/TLS wireless debugging or vendor restrictions may prevent this method; in that case enable the service manually in system accessibility settings. Debugging can be turned off afterwards, though background killers, force-stops, updates, or firmware policies may disable the service again.
 
-服务仅为识别受管应用前台状态和呈现题目使用无障碍能力，不上传题目、屏幕内容或前台应用列表。本地 ADB 密钥位于 App 私有且排除备份的目录；详见[隐私说明](../PRIVACY.zh-CN.md)。
+The service only reads foreground app state for managed apps and displays the quiz prompt; it does not upload questions, screen content, or installed app lists. Its local ADB key stays in private, backup-excluded storage; see [PRIVACY.md](../PRIVACY.md).
 
-## 题库与限制
+## Question bank and limitations
 
-计算题可离线使用；新增英语题库仍含待教学审校草稿，仅供家长预览。正式英语出题沿用已有回退题库，只有达到审校门槛的题目才纳入新的正式英语池。1–6 级是产品难度参考，不保证完整覆盖小学课标或适用于所有国家。
+Math questions work offline. New English question drafts are preview-only until reviewed; production English prompts fall back to the reviewed pool. Grade levels (1–6) are difficulty references and do not guarantee curriculum coverage.
 
-本功能需要 Android TV / Google TV 系统能力，不能保证覆盖所有厂商固件，也不能代替系统级家长控制。未经测试的强退、系统快捷入口、HDMI 输入和第三方应用行为仍可能绕过或影响限制。此版本不提供通用 Device Owner 部署入口。
-
-## 验证记录
-
-- [3.7.12 正式包默认 10 分钟实测](child-release-3.7.12-validation-2026-11-06.zh-CN.md)
-- [Android 9、Android TV16、Google TV16 模拟兼容性矩阵](child-compatibility-matrix-2026-11-05.zh-CN.md)
-- [早期自连、关闭 ADB 和重启验证](child-self-adb-validation-2026-11-05.zh-CN.md)；其中 30 秒结果来自旧候选或独立 QA 构建，不是当前正式包可选设置。
-- [离线题库说明](child-question-bank-v1.zh-CN.md)
-
-English: default viewing interval is 10 minutes; available intervals are 5/10/15/20 minutes. Automatic questions require a connected child accessibility service. Local legacy ADB activation remains subject to Android authorisation and vendor support. These controls are not tamper-proof system parental control. New English question drafts are preview-only until reviewed; grade levels are difficulty references.
+This feature is not tamper-proof system parental control. Force-stopping apps, system shortcuts, HDMI inputs, and third-party app behavior may bypass or interfere with limits. No generic Device Owner setup is provided.
