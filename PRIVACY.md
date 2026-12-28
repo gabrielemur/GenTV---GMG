@@ -1,7 +1,5 @@
 # Privacy
 
-English · [简体中文](PRIVACY.zh-CN.md)
-
 This page describes the network use of official GenTV builds. Builds made from this source without a configured GenTV API base, including forks, never contact the GenTV service.
 
 GenTV has no accounts or advertising. The TV app includes Umeng's U-App analytics and U-APM stability SDKs, which run in official release builds; there is no switch to turn them off. The phone app does not use Umeng.
