@@ -301,10 +301,6 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     /** The pills have been filled in once; later resumes refresh them after the first frame. */
     private boolean pillsShown;
     private TextView shamsiDate;
-    /** lunar_date: the lunisolar date under the date line, and the time zone it is computed for. */
-    private TextView lunarDate;
-    private boolean lunar;
-    private int lunarOffset;
     private TextView stats;
     private List<RaceWeekend.Race> raceCalendar;
     private View racePanel;
@@ -634,17 +630,12 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         showStats = cfg.showStats;
         inputsConnectedOnly = cfg.inputsConnectedOnly;
         shamsi = cfg.shamsiDate;
-        lunarDate = findViewById(R.id.lunarDate);
-        lunar = cfg.lunarDate;
-        lunarOffset = Lunar.offsetFor(cfg.lunarUtcOffset, Locale.getDefault());
-        if (lunar) lunarDate.setVisibility(View.VISIBLE);
         greetingName = cfg.greetingName;
         if (cfg.dateBelowClock) moveDateBelowClock();
         if (shamsi) {
             shamsiDate.setVisibility(View.VISIBLE);
             TextView date = findViewById(R.id.date);
             date.setTextSize(11f);
-            lunarDate.setTextSize(11f);
             date.setPadding(0, (int) (4 * density), 0, 0);
         }
         ((View) findViewById(R.id.date).getParent()).setVisibility(View.GONE);
@@ -4077,7 +4068,6 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 && !reordering && appLibrary == null && !screensaverOpening
                 && (openPopup == null || !openPopup.isShowing()) && cardPrompt == null
                 && !ChildLock.locked(this)
-                && !ChildLock.state(this).getBoolean(ChildSettingsActivity.ENABLED, false)
                 && HomeContentRegistry.enabled(this);
     }
 
@@ -4599,10 +4589,6 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (shamsi) {
             try { shamsiDate.setText(Shamsi.today(getResources())); }
             catch (android.content.res.Resources.NotFoundException missing) { shamsiDate.setVisibility(View.GONE); }
-        }
-        if (lunar) {
-            try { lunarDate.setText(Lunar.today(getResources(), lunarOffset)); }
-            catch (android.content.res.Resources.NotFoundException missing) { lunarDate.setVisibility(View.GONE); }
         }
     }
 

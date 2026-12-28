@@ -526,7 +526,7 @@ public final class HomeContentSettingsActivity extends Activity {
     boolean blocked() { return childBlocked; }
 
     private boolean childProtection() {
-        return ChildLock.state(this).getBoolean(ChildSettingsActivity.ENABLED, false) || ChildLock.locked(this);
+        return false;
     }
     boolean loading() { return catalogState == CatalogState.LOADING; }
     boolean unavailable() { return catalogState == CatalogState.UNAVAILABLE; }

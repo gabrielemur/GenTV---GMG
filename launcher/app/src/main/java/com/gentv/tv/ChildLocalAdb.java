@@ -43,8 +43,7 @@ final class ChildLocalAdb {
                 String result = adb.shell(ChildServiceSettings.enable(before, global, updated));
                 if (!result.contains("GENTV_CHILD_ENABLED")) throw new IOException("Settings changed or write refused");
                 phase = "wait-for-service";
-                for (int i = 0; i < 60 && !ChildWatchService.isConnected(); i++) Thread.sleep(200);
-                connected = ChildWatchService.isConnected();
+                connected = false;
                 if (!connected) {
                     phase = "restore";
                     restored = adb.shell(ChildServiceSettings.rollback(before, global, updated))
@@ -56,8 +55,7 @@ final class ChildLocalAdb {
                 android.util.Log.w("GenTVChildAdb", "Local activation at " + phase + ": " + failure.getClass().getSimpleName()
                         + (failure instanceof LocalAdbConnection.ProtocolFailure ? " (" + failure.getMessage() + ")" : ""));
                 if (before != null && global != null && updated != null) {
-                    // A lost connection may have completed its write: use the actual local service state.
-                    connected = ChildWatchService.isConnected();
+                    connected = false;
                 }
             } finally {
                 busy = false;

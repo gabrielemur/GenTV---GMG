@@ -495,8 +495,6 @@ public final class QuickSettingsActivity extends Activity {
         addHairlineDivider(plate);
 
         LinearLayout r3 = plateRow(plate);
-        utilityItem(r3, R.drawable.ic_qs_shield, R.string.quick_child,
-                () -> launch(new Intent(this, ChildSettingsActivity.class)));
         utilityItem(r3, R.drawable.ic_qs_remote, R.string.key_mapping_title, this::showKeyMapping);
 
         addHairlineDivider(plate);

@@ -28,7 +28,7 @@ public class ReleaseOrientationTest {
 
     /** Android checks inside Activity.onCreate, so a translucent page must clear the orientation before calling it. */
     @Test public void everyTranslucentPageClearsItBeforeItIsCreated() throws Exception {
-        String[] pages = {"ChildChallengeActivity", "RebuildCurtain", "CloudSettingsActivity", "QuickSettingsActivity",
+        String[] pages = {"RebuildCurtain", "CloudSettingsActivity", "QuickSettingsActivity",
                 "ShareCodeActivity", "HomeSettingsActivity", "ProbeActivity", "ScreensaverActivity",
                 "InputsRequestActivity", "AppLaunchActivity"};
         for (String page : pages) {
