@@ -18,7 +18,7 @@ def useLocalDebugKeystore = providers.environmentVariable('GITHUB_ACTIONS').orNu
 // GenTV-hosted updates and online wallpapers stay off unless an API base is configured:
 // -PgentvApiBaseUrl=..., GENTV_API_BASE_URL, or apiBaseUrl in the private phone/keys/signing.properties.
 def apiBaseUrl = (findProperty('gentvApiBaseUrl') ?: System.getenv('GENTV_API_BASE_URL') ?: releaseSecrets.getProperty('apiBaseUrl') ?: '').trim()
-def updateFallbackUrl = 'https://raw.githubusercontent.com/Elaine-Lynn/GenTV/update-manifest/config.json'
+def updateFallbackUrl = 'https://raw.githubusercontent.com/gabrielemur/GenTV---GMG/update-manifest/config.json'
 def releaseChannel = (findProperty('gentvChannel') ?: System.getenv('GENTV_CHANNEL') ?: 'GenTV_TV').trim()
 if (!(releaseChannel ==~ /[A-Za-z0-9_.-]{1,64}/)) {
     throw new GradleException('gentvChannel must be 1..64 characters of [A-Za-z0-9_.-]')
