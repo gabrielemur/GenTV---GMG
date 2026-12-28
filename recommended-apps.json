@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "updated": "2026-12-28",
+  "description": "Curated list of open-source Android TV apps hosted on GitHub (no central share-code server required).",
+  "apps": [
+    {
+      "code": "1001",
+      "name": "SmartTube",
+      "category": "video",
+      "description": "Ad-free YouTube client for Android TV",
+      "github": "https://github.com/yuliskov/SmartTube"
+    },
+    {
+      "code": "1002",
+      "name": "Jellyfin TV",
+      "category": "media",
+      "description": "Open-source media server client for Android TV",
+      "github": "https://github.com/jellyfin/jellyfin-androidtv"
+    },
+    {
+      "code": "1003",
+      "name": "VLC Android",
+      "category": "media",
+      "description": "Open-source video and audio player",
+      "github": "https://github.com/videolan/vlc-android"
+    },
+    {
+      "code": "1004",
+      "name": "Kodi",
+      "category": "media",
+      "description": "Open-source home theater media center",
+      "github": "https://github.com/xbmc/xbmc"
+    }
+  ]
+}
