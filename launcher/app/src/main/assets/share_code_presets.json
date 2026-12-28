@@ -1,16 +1,22 @@
 {
-  "6666": {
-    "type": "playback",
-    "url": "https://github.com/taizi123789/iptv-vod"
-  },
-  "7777": {
+  "1001": {
     "type": "apps",
-    "name": "直播",
-    "url": "https://github.com/taizi123789/tvapk-live"
+    "name": "SmartTube",
+    "url": "https://github.com/yuliskov/SmartTube"
   },
-  "8888": {
+  "1002": {
     "type": "apps",
-    "name": "点播",
-    "url": "https://github.com/taizi123789/tvapk-vod"
+    "name": "Jellyfin TV",
+    "url": "https://github.com/jellyfin/jellyfin-androidtv"
+  },
+  "1003": {
+    "type": "apps",
+    "name": "VLC Android",
+    "url": "https://github.com/videolan/vlc-android"
+  },
+  "1004": {
+    "type": "apps",
+    "name": "Kodi",
+    "url": "https://github.com/xbmc/xbmc"
   }
 }
